@@ -5,3 +5,4 @@ venv/
 /assets
 /music
 /data
+__pycache__

@@ -21,3 +21,12 @@ def download_file(url, destination):
     with urllib.request.urlopen(request,timeout=30) as response:
         with open(destination,"wb") as file:
             file.write(response.read())
+
+def download_album_art():
+    print("Downloaded")
+
+def main(name):
+    search_results = ytmusic.search(name, filter="songs", limit=1)
+    print(search_results[0])
+    return search_results[0]
+
