@@ -24,7 +24,6 @@ async def get_song(song_name: str):
     duration = song["duration_seconds"]
     explicit = song["isExplicit"]
     category = song["category"]
-    album_art_url = song["thumbnails"][-1]["url"]
     
     response = {
         "id": id,
@@ -35,7 +34,6 @@ async def get_song(song_name: str):
         "album_id": album_id,
         "duration": duration,
         "explicit": explicit,
-        "category": category,
-        "album_art_url": album_art_url
+        "category": category
     }
     return response

@@ -21,12 +21,14 @@ def download_file(url, destination):
     with urllib.request.urlopen(request,timeout=30) as response:
         with open(destination,"wb") as file:
             file.write(response.read())
+    print("done")
 
-def download_album_art():
-    print("Downloaded")
+def download_album_art(img_url, destination):
+    urllib.request.urlretrieve(img_url, "assets/"+destination)
 
 def main(name):
-    search_results = ytmusic.search(name, filter="songs", limit=1)
-    print(search_results[0])
-    return search_results[0]
+    search_results = ytmusic.search(name, filter="songs")
+    song = search_results[0]
 
+    download_album_art(song["thumbnails"][-1]["url"].replace("=w120-h120-l90-rj","=w1200-h1200-l90-rj"),song["title"]+".jpg")
+    return song
