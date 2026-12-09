@@ -8,11 +8,17 @@ import yt_dlp
 
 from ytmusicapi import YTMusic
 
+import dataManagement
+
 MUSIC_DIR = "music/"
 ASSETS_DIR = "assets/"
-DATA_DIR = "data"
+DATA_DIR = "data/"
 
 ytmusic = YTMusic()
+
+os.makedirs(MUSIC_DIR,exist_ok=True)
+os.makedirs(ASSETS_DIR,exist_ok=True)
+os.makedirs(DATA_DIR,exist_ok=True)
 
 
 # download a file by making a request and writing it to the designated path
@@ -52,7 +58,32 @@ def download_album_art(img_url, destination):
 def main(name):
     search_results = ytmusic.search(name, filter="songs")
     song = search_results[0]
+
+    id = song["videoId"]
+    title = song["title"]
+    artists = [artist["name"] for artist in song["artists"]]
+    artist_ids = [artist["id"] for artist in song["artists"]]
+    album = song["album"]["name"]
+    album_id = song["album"]["id"]
+    duration = song["duration_seconds"]
+    explicit = song["isExplicit"]
+    category = song["category"]
     
-    download_song(id = song["videoId"] , name = song["title"])
-    download_album_art(song["thumbnails"][-1]["url"].replace("=w120-h120-l90-rj","=w1200-h1200-l90-rj"),song["title"]+".jpg")
-    return song
+    response = {
+        "id": id,
+        "title": title,
+        "artists": artists,
+        "artist_ids": artist_ids,
+        "album": album,
+        "album_id": album_id,
+        "duration": duration,
+        "explicit": explicit,
+        "category": category
+    }
+
+
+    
+    download_song(id, title)
+    download_album_art(song["thumbnails"][-1]["url"].replace("=w120-h120-l90-rj","=w1200-h1200-l90-rj"),title+".jpg")
+    dataManagement.insert_song(response)
+    return response

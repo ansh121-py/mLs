@@ -14,26 +14,5 @@ def home():
 
 @app.get("/songs/")
 async def get_song(song_name: str):
-    song = download.main(song_name)
-    id = song["videoId"]
-    title = song["title"]
-    artists = [artist["name"] for artist in song["artists"]]
-    artist_ids = [artist["id"] for artist in song["artists"]]
-    album = song["album"]["name"]
-    album_id = song["album"]["id"]
-    duration = song["duration_seconds"]
-    explicit = song["isExplicit"]
-    category = song["category"]
-    
-    response = {
-        "id": id,
-        "title": title,
-        "artists": artists,
-        "artist_ids": artist_ids,
-        "album": album,
-        "album_id": album_id,
-        "duration": duration,
-        "explicit": explicit,
-        "category": category
-    }
-    return response
+    response = download.main(song_name)
+    return response 
