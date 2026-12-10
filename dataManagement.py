@@ -1,7 +1,9 @@
+# Import necessary libraries
 import sqlite3
 import os
 import json
 
+# Function to insert song data into the database
 def insert_song(response):
     with sqlite3.connect("data/songs.db") as songs:
         cursor = songs.cursor()
@@ -14,5 +16,26 @@ def insert_song(response):
         
         cursor.execute("INSERT OR IGNORE INTO songs(id, title, artists, artist_ids, album, album_id, duration, explicit, category) VALUES (:id, :title, :artists, :artist_ids, :album, :album_id, :duration, :explicit, :category)",data,)
     songs.close()
-    print("done")
+    print("Successfully inserted song into database")
     return None
+
+def get_song(song_id):
+    with sqlite3.connect("data/songs.db") as songs:
+        songs.row_factory = sqlite3.Row
+        cursor = songs.cursor()
+
+        cursor.execute("SELECT * FROM songs WHERE id = ?" ,(song_id,))
+        song = cursor.fetchone()
+
+        print(type(song))
+        return song
+
+def get_songs():
+    with sqlite3.connect("data/songs.db") as songs:
+        songs.row_factory = sqlite3.Row
+        cursor = songs.cursor()
+        
+        cursor.execute("SELECT * FROM songs")
+
+        list = cursor.fetchall()
+        return list
