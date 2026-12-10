@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 import json
 import os
 import download
@@ -25,3 +26,15 @@ async def get_songs_list():
 @app.get("/api/song/")
 async def get_song(song_id: str):
     return dataManagement.get_song(song_id)
+
+
+@app.get("/api/music/")
+async def send_music(song_id: str):
+    path = dataManagement.get_song(song_id)["music_path"]
+    return FileResponse(path, media_type="audio/mpeg")
+
+@app.get("/api/albumcover/")
+async def send_music(song_id: str):
+    path = dataManagement.get_song(song_id)["albumcover_path"]
+    return FileResponse(path, media_type="image/jpeg")
+

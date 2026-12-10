@@ -78,7 +78,9 @@ def main(name):
         "album_id": album_id,
         "duration": duration,
         "explicit": explicit,
-        "category": category
+        "category": category,
+        "albumcover_path" : ASSETS_DIR + title + ".jpg",
+        "music_path" : MUSIC_DIR + title + ".mp3"
     }
 
 
