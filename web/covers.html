@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>mLs | Album Covers</title>
+        <meta charset="utf-8">
+        <style>
+            body{
+                margin: 0;
+                padding: 1%;
+            }
+
+            .images{
+                height: 240px;
+                width: 240px;
+                display: block;
+            }
+            .name{
+                height: 20px;
+                padding:0;
+                font-size: 20px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Album covers</h1>
+        <div id="images"></div>
+        <script defer>
+            const container = document.getElementById("images")
+
+            fetch("https://mls.masterengineering121.workers.dev/api/songs/")
+            .then(response =>{return response.json()})
+            .then(songs => {
+                songs.forEach(element => {
+                    const id = element["id"];
+                    const img = document.createElement("img");
+                    img.src = "https://mls.masterengineering121.workers.dev/api/albumcover/?song_id=" + id;
+                    img.classList.add("images");
+                    const name = document.createElement("h3");
+                    name.textContent = element["title"];
+                    name.classList.add("name");
+                    container.append(img,name);
+
+                });
+            });
+        </script>
+    </body>
+</html>

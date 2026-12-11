@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>mLs | web Musix</title>
+        <meta charset="utf-8">
+    </head>
+    <body>
+        <div><input type="range" name="time" id="progress-bar"></div>
+        <div><audio controls id="audio"></audio></div>
+        <button id="button">Press me</button>
+        <ul id="songlist"> d </ul>
+        <script defer>
+            const button = document.getElementById("button");
+            const audio = document.getElementById("audio");
+            const songlist = document.getElementById("songlist");
+
+            fetch("https://mls.masterengineering121.workers.dev/api/songs/")
+                .then(response => response.json())
+                .then(songs => {
+                    songs.forEach(song => {
+                        const artists = JSON.parse(song.artists).join(', ');
+                        console.log(`${song.title} by ${artists} (${song.album})`);
+                    });
+                })
+                .catch(err => alert(str(err)))
+            // alert(songs[0])
+            // for (song in songs){
+            //     songlist.textContent = songlist.textContent + song["title"];
+            // }
+            button.addEventListener("click", () => {
+                audio.src = "https://mls.masterengineering121.workers.dev/api/music/?song_id=TkgDHsvxhlo";
+                audio.load();
+                audio.play();
+
+            })
+        </script>
+    </body>
+</html>

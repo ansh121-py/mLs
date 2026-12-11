@@ -26,8 +26,10 @@ def get_song(song_id):
 
         cursor.execute("SELECT * FROM songs WHERE id = ?" ,(song_id,))
         song = cursor.fetchone()
+        song = dict(song)
+        song["artists"] = json.loads(song["artists"]) if song["artists"] else []
+        song["artist_ids"] = json.loads(song["artist_ids"]) if song["artist_ids"] else []
 
-        print(type(song))
         return song
 
 def get_songs():
@@ -37,5 +39,13 @@ def get_songs():
         
         cursor.execute("SELECT * FROM songs")
 
-        list = cursor.fetchall()
-        return list
+        songslist = cursor.fetchall()
+
+        result = []
+        for song in songslist:
+            song_dict = dict(song)
+            song_dict["artists"] = json.loads(song_dict["artists"]) if song_dict["artists"] else []
+            song_dict["artist_ids"] = json.loads(song_dict["artist_ids"]) if song_dict["artist_ids"] else []
+            result.append(song_dict)
+
+        return result
